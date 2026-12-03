@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Website oficial de Ricco Leroy. Descobre a sua música, o álbum Young Santiago, biografia e contactos para bookings e management.">
+  <meta property="og:title" content="RICCO LEROY | Official Website">
+  <meta property="og:description" content="Trap Love Songs. Natural de Cabo Verde, com base em Portugal.">
+  <meta property="og:type" content="website">
+  <title>RICCO LEROY | Official Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #080808;
+      --dark: #111111;
+      --dark-soft: #191919;
+      --grey: #858585;
+      --grey-light: #bdbdbd;
+      --white: #f7f7f7;
+      --pure-white: #ffffff;
+      --line: rgba(255,255,255,.13);
+      --album-blue: #073da8;
+      --album-blue-deep: #041d59;
+      --album-red: #df1828;
+      --album-yellow: #f5c400;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; }
+    .container { width: min(1160px, 90%); margin: 0 auto; }
+
+    /* HEADER */
+    header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      padding: 25px 0;
+    }
+    .nav { display: flex; justify-content: flex-end; align-items: center; gap: 25px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      color: rgba(255,255,255,.86);
+      font-size: 12px;
+      letter-spacing: .5px;
+      transition: color .25s ease;
+    }
+    .nav-links a:hover { color: #fff; }
+    .language {
+      border: 1px solid rgba(255,255,255,.42);
+      color: #fff;
+      background: rgba(0,0,0,.2);
+      padding: 8px 13px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 1px;
+      transition: background .25s ease, color .25s ease;
+    }
+    .language:hover { background: #fff; color: #080808; }
+
+    /* HERO */
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,.12) 100%),
+        linear-gradient(0deg, rgba(0,0,0,.72), transparent 58%),
+        url("Retrato Urbano em Preto e Branco.png") center 34% / cover no-repeat;
+      background-color: #111;
+      filter: grayscale(1);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 75% 45%, transparent 0, rgba(0,0,0,.12) 42%, rgba(0,0,0,.48) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 760px; padding: 80px 0 30px; animation: fadeUp .9s ease both; }
+    .hero-kicker, .section-label {
+      color: var(--grey-light);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+    .hero-kicker { margin-bottom: 22px; }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(68px, 12vw, 150px);
+      line-height: .84;
+      letter-spacing: -.075em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .hero h1 span { display: block; }
+    .hero-subtitle {
+      margin-top: 28px;
+      color: rgba(255,255,255,.78);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .primary-button, .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      min-height: 49px;
+      padding: 14px 23px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .primary-button { background: #f4f4f4; color: #080808; border: 1px solid #f4f4f4; }
+    .primary-button:hover { background: #cfcfcf; border-color: #cfcfcf; transform: translateY(-3px); }
+    .secondary-button { border: 1px solid rgba(255,255,255,.5); color: #fff; background: rgba(0,0,0,.18); }
+    .secondary-button:hover { background: rgba(255,255,255,.12); transform: translateY(-3px); }
+    .scroll-note {
+      position: absolute;
+      bottom: 30px;
+      left: 5%;
+      color: rgba(255,255,255,.56);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .hero-index {
+      position: absolute;
+      right: 5%;
+      bottom: 30px;
+      color: rgba(255,255,255,.62);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* GENERAL SECTIONS */
+    section { padding: 110px 0; }
+    .section-label { margin-bottom: 18px; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 66px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.025em;
+      margin-bottom: 25px;
+    }
+    .section-title span { color: #a4a4a4; }
+    .muted-copy { color: #a5a5a5; font-size: 14px; line-height: 1.95; }
+
+    /* ABOUT */
+    .about { background: #efefef; color: #111; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 80px; }
+    .about .section-label { color: #626262; }
+    .about .section-title span { color: #777; }
+    .about-text p { color: #555; line-height: 2; font-size: 14px; margin-bottom: 17px; }
+    .artist-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
+    .artist-meta span {
+      display: inline-flex;
+      border: 1px solid rgba(0,0,0,.2);
+      padding: 9px 13px;
+      border-radius: 30px;
+      color: #333;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    /* PHOTO GALLERY */
+    .about-gallery { position: relative; min-width: 0; padding-bottom: 18px; }
+    .gallery-frame { position: relative; overflow: hidden; background: #cfcfcf; box-shadow: 18px 18px 0 #bdbdbd; }
+    .gallery-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      scroll-snap-align: center;
+      background: #bbb;
+    }
+    .gallery-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); transition: transform .7s ease; }
+    .gallery-slide:hover img { transform: scale(1.035); }
+    .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; }
+    .gallery-arrows { display: flex; gap: 9px; }
+    .gallery-arrow {
+      width: 40px; height: 40px; border: 1px solid rgba(0,0,0,.28); border-radius: 50%;
+      background: transparent; color: #111; cursor: pointer; font-size: 21px; transition: .25s;
+    }
+    .gallery-arrow:hover { background: #111; color: #fff; transform: translateY(-2px); }
+    .gallery-dots { display: flex; align-items: center; gap: 7px; }
+    .gallery-dot { width: 7px; height: 7px; border: 0; border-radius: 20px; background: rgba(0,0,0,.25); cursor: pointer; transition: width .25s, background .25s; }
+    .gallery-dot.active { width: 22px; background: #111; }
+    .gallery-count { color: #777; font-size: 11px; font-weight: 700; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+
+    /* MUSIC / YOUNG SANTIAGO — THE ONLY COLOUR ACCENT */
+    .music { background: #090909; position: relative; overflow: hidden; }
+    .music::before {
+      content: "";
+      position: absolute;
+      width: 620px; height: 620px;
+      top: -260px; right: -210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(7,61,168,.23), transparent 68%);
+      pointer-events: none;
+    }
+    .music .container { position: relative; z-index: 1; }
+    .music-intro { max-width: 610px; color: #999; line-height: 1.85; font-size: 13px; margin-bottom: 42px; }
+    .release-card {
+      display: grid;
+      grid-template-columns: minmax(260px, 390px) 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 36px;
+      background: linear-gradient(135deg, rgba(5,32,93,.78), rgba(7,61,168,.36) 58%, rgba(8,8,8,.95));
+      border: 1px solid rgba(76,132,255,.34);
+      box-shadow: 0 22px 75px rgba(0,0,0,.32), inset 0 0 55px rgba(11,58,143,.15);
+      border-radius: 8px;
+    }
+    .release-cover {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--album-blue-deep);
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: 0 15px 50px rgba(0,0,0,.42);
+    }
+    .release-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .release-tag { color: #aac8ff; text-transform: uppercase; letter-spacing: 3px; font-size: 9px; font-weight: 800; margin-bottom: 15px; }
+    .release-info h3 { font-family: 'Playfair Display', serif; font-size: clamp(37px, 5vw, 58px); line-height: 1; margin-bottom: 13px; color: #fff; }
+    .release-info > p { color: rgba(255,255,255,.7); font-size: 12px; margin-bottom: 28px; letter-spacing: 1px; }
+    .release-description { color: rgba(255,255,255,.76); font-size: 13px; line-height: 1.85; max-width: 500px; margin-bottom: 28px; }
+    .platforms { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .platform-button {
+      display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 12px 15px;
+      border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.19); border-radius: 5px;
+      color: #fff; font-size: 12px; font-weight: 700; transition: .25s;
+    }
+    .platform-button:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.55); transform: translateY(-2px); }
+    .platform-button svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; }
+    .platform-button.instagram { grid-column: 1 / -1; }
+    .album-note { color: rgba(255,255,255,.45); font-size: 10px; letter-spacing: 1px; margin-top: 20px; }
+
+    /* BOOKINGS & MANAGEMENT */
+    .contact { background: #ededed; color: #111; position: relative; overflow: hidden; }
+    .contact::before { content: ""; position: absolute; width: 440px; height: 440px; border-radius: 50%; background: rgba(0,0,0,.045); top: -220px; right: -120px; }
+    .contact-heading { position: relative; max-width: 720px; margin-bottom: 52px; }
+    .contact .section-label { color: #686868; }
+    .contact .section-title span { color: #777; }
+    .contact-heading p { max-width: 570px; color: #656565; line-height: 1.9; font-size: 14px; }
+    .management-card {
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: stretch;
+      background: #fff; padding: 45px; border: 1px solid rgba(0,0,0,.07); border-radius: 7px;
+      box-shadow: 0 20px 65px rgba(0,0,0,.07);
+    }
+    .management-main { display: flex; flex-direction: column; justify-content: center; }
+    .management-label { color: #777; font-size: 9px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; }
+    .management-main h3 { font-size: clamp(29px, 4vw, 43px); line-height: 1.12; margin-bottom: 12px; }
+    .management-main p { color: #666; line-height: 1.8; font-size: 13px; max-width: 420px; }
+    .management-details { border-left: 1px solid #e5e5e5; padding-left: 42px; display: flex; flex-direction: column; justify-content: center; gap: 23px; }
+    .detail-item small { display: block; color: #929292; text-transform: uppercase; letter-spacing: 2px; font-size: 9px; font-weight: 800; margin-bottom: 7px; }
+    .detail-item strong { font-size: 17px; font-weight: 700; }
+    .detail-item a { color: #111; transition: color .2s; }
+    .detail-item a:hover { color: #666; }
+    .contact-action { margin-top: 30px; }
+    .contact-action .primary-button { background: #111; color: #fff; border-color: #111; }
+    .contact-action .primary-button:hover { background: #444; border-color: #444; }
+    .contact-note { display: block; margin-top: 12px; color: #8d8d8d; font-size: 10px; }
+
+    /* FOOTER */
+    footer { background: #050505; padding: 38px 0; }
+    .footer-content { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-logo { color: #fff; font-size: 21px; font-weight: 800; letter-spacing: 3px; }
+    .footer-text { color: #898989; font-size: 10px; line-height: 1.9; text-align: right; }
+    .footer-text a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 850px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .release-card { grid-template-columns: minmax(220px, 330px) 1fr; gap: 30px; padding: 26px; }
+      .management-card { grid-template-columns: 1fr; padding: 35px; gap: 30px; }
+      .management-details { border-left: 0; border-top: 1px solid #e5e5e5; padding: 28px 0 0; }
+    }
+    @media (max-width: 620px) {
+      .container { width: 88%; }
+      header { padding: 18px 0; }
+      .nav { justify-content: center; gap: 12px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 10px; }
+      .language { padding: 6px 9px; font-size: 10px; }
+      .hero { min-height: 91svh; background-position: 57% center; }
+      .hero-content { padding-top: 100px; }
+      .hero h1 { font-size: clamp(62px, 16vw, 88px); }
+      .hero-subtitle { max-width: 280px; line-height: 1.8; font-size: 9px; letter-spacing: 2px; }
+      .hero-actions { gap: 9px; }
+      .primary-button, .secondary-button { min-height: 45px; padding: 12px 17px; font-size: 9px; }
+      .scroll-note, .hero-index { bottom: 22px; font-size: 8px; }
+      section { padding: 78px 0; }
+      .gallery-frame { box-shadow: 9px 9px 0 #bdbdbd; }
+      .gallery-controls { margin-top: 17px; }
+      .gallery-arrow { width: 36px; height: 36px; }
+      .release-card { grid-template-columns: 1fr; padding: 19px; gap: 27px; }
+      .release-cover { width: 100%; max-width: 380px; margin: 0 auto; }
+      .release-info h3 { font-size: 39px; }
+      .platforms { grid-template-columns: 1fr; }
+      .platform-button.instagram { grid-column: auto; }
+      .management-card { padding: 25px; }
+      .management-main h3 { font-size: 32px; }
+      .footer-content { flex-direction: column; align-items: flex-start; }
+      .footer-text { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal-on-scroll { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#about" data-pt="Sobre" data-en="About">Sobre</a>
+        <a href="#gallery" data-pt="Galeria" data-en="Gallery">Galeria</a>
+        <a href="#music" data-pt="Música" data-en="Music">Música</a>
+        <a href="#contact" data-pt="Contactos" data-en="Contact">Contactos</a>
+      </nav>
+      <button class="language" id="languageButton" type="button" aria-label="Change language">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: fotografia principal monocromática -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-kicker" data-pt="Artista · Cabo Verde / Portugal" data-en="Artist · Cape Verde / Portugal">Artista · Cabo Verde / Portugal</div>
+          <h1><span>RICCO</span><span>LEROY.</span></h1>
+          <p class="hero-subtitle" data-pt="Trap Love Songs · Música com sentimento" data-en="Trap Love Songs · Music with feeling">Trap Love Songs · Música com sentimento</p>
+          <div class="hero-actions">
+            <a href="#music" class="primary-button"><span data-pt="OUVIR YOUNG SANTIAGO" data-en="LISTEN TO YOUNG SANTIAGO">OUVIR YOUNG SANTIAGO</span><span aria-hidden="true">↗</span></a>
+            <a href="#about" class="secondary-button"><span data-pt="DESCOBRIR O ARTISTA" data-en="DISCOVER THE ARTIST">DESCOBRIR O ARTISTA</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-note" data-pt="DESLIZA PARA DESCOBRIR ↓" data-en="SCROLL TO DISCOVER ↓">DESLIZA PARA DESCOBRIR ↓</div>
+      <div class="hero-index">01 / RICCO LEROY</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <div class="section-label" data-pt="O artista" data-en="The artist">O artista</div>
+          <h2 class="section-title"><span data-pt="Entre emoção e" data-en="Between emotion and">Entre emoção e</span><br><span data-pt="identidade." data-en="identity.">identidade.</span></h2>
+          <div id="bioPT">
+            <p>Ricco Leroy é um artista de naturalidade cabo-verdiana, atualmente a viver em Portugal. A sua identidade musical desenvolve-se no universo do Trap Love Songs, cruzando a energia do trap com uma abordagem emocional e melódica.</p>
+            <p>A sua música explora sentimentos, relações e experiências pessoais, criando um espaço onde a atitude urbana e a sensibilidade caminham lado a lado.</p>
+          </div>
+          <div id="bioEN" hidden>
+            <p>Ricco Leroy is an artist of Cape Verdean origin, currently living in Portugal. His musical identity is rooted in Trap Love Songs, combining the energy of trap with an emotional and melodic approach.</p>
+            <p>His music explores feelings, relationships and personal experiences, bringing urban attitude and sensitivity together.</p>
+          </div>
+          <div class="artist-meta">
+            <span>Trap Love Songs</span>
+            <span data-pt="Cabo-verdiano" data-en="Cape Verdean">Cabo-verdiano</span>
+            <span data-pt="Residente em Portugal" data-en="Based in Portugal">Residente em Portugal</span>
+          </div>
+        </div>
+
+        <!-- GALERIA: garantir que os nomes dos ficheiros correspondem aos do GitHub -->
+        <div class="about-gallery reveal-on-scroll" id="gallery" aria-label="Galeria de fotografias de Ricco Leroy">
+          <div class="gallery-frame">
+            <div class="gallery-track" id="artistGallery">
+              <div class="gallery-slide">
+                <img src="Retrato Urbano em Preto e Branco.png" alt="Ricco Leroy — retrato urbano a preto e branco" loading="eager">
+              </div>
+              <div class="gallery-slide">
+                <img src="Retrato Monocromático com Mão no Rosto.png" alt="Ricco Leroy — retrato monocromático com a mão no rosto" loading="lazy">
+              </div>
+              <div class="gallery-slide">
+                <img src="ricco_leroy_foto3.jpg" alt="Ricco Leroy — fotografia urbana junto a um automóvel" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-controls">
+            <div class="gallery-arrows">
+              <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Fotografia anterior">‹</button>
+              <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Fotografia seguinte">›</button>
+            </div>
+            <div class="gallery-dots" id="galleryDots" aria-label="Selecionar fotografia">
+              <button class="gallery-dot active" type="button" aria-label="Fotografia 1" data-slide="0"></button>
+              <button class="gallery-dot" type="button" aria-label="Fotografia 2" data-slide="1"></button>
+              <button class="gallery-dot" type="button" aria-label="Fotografia 3" data-slide="2"></button>
+            </div>
+            <div class="gallery-count" id="galleryCount" aria-live="polite">01 / 03</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC: azul reservado à apresentação de YOUNG SANTIAGO -->
+    <section class="music" id="music">
+      <div class="container">
+        <div class="section-label" data-pt="Último álbum" data-en="Latest album">Último álbum</div>
+        <h2 class="section-title"><span data-pt="O projeto mais" data-en="The latest">O projeto mais</span><br><span data-pt="recente." data-en="project.">recente.</span></h2>
+        <p class="music-intro" data-pt="Explora YOUNG SANTIAGO e ouve Ricco Leroy nas plataformas digitais." data-en="Explore YOUNG SANTIAGO and listen to Ricco Leroy on digital platforms.">Explora YOUNG SANTIAGO e ouve Ricco Leroy nas plataformas digitais.</p>
+
+        <div class="release-card">
+          <div class="release-cover">
+            <img src="Emblema Azul com Coroa Vermelha e Estrelas.png" alt="Capa do álbum YOUNG SANTIAGO de Ricco Leroy" loading="lazy">
+          </div>
+          <div class="release-info">
+            <div class="release-tag" data-pt="Álbum em destaque" data-en="Featured album">Álbum em destaque</div>
+            <h3>YOUNG<br>SANTIAGO</h3>
+            <p>RICCO LEROY · ALBUM</p>
+            <div class="release-description" data-pt="O universo de Ricco Leroy em YOUNG SANTIAGO. Escolhe a tua plataforma e entra no projeto." data-en="The world of Ricco Leroy in YOUNG SANTIAGO. Choose your platform and dive into the project.">O universo de Ricco Leroy em YOUNG SANTIAGO. Escolhe a tua plataforma e entra no projeto.</div>
+
+            <div class="platforms">
+              <!-- Spotify -->
+              <a class="platform-button" href="https://open.spotify.com/artist/6g4CTtiD2uAUqQE4AF4DTH" target="_blank" rel="noopener noreferrer" aria-label="Ricco Leroy no Spotify">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.49 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.47c4.58-1.04 8.51-.59 11.66 1.35.35.21.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.57-11.97-1.41a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.61.44.27.58.85.31 1.29zm.13-3.4c-3.87-2.3-10.27-2.51-13.98-1.39a1.13 1.13 0 1 1-.65-2.16c4.26-1.29 11.34-1.04 15.81 1.61a1.13 1.13 0 0 1-1.18 1.94z"/></svg>
+                Spotify
+              </a>
+
+              <!-- YouTube -->
+              <a class="platform-button" href="https://youtube.com/playlist?list=OLAK5uy_kLntTVFc8pNQC-iDsP0bCSVcZcY188s2o" target="_blank" rel="noopener noreferrer" aria-label="Ricco Leroy no YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                YouTube
+              </a>
+
+              <!-- Deezer -->
+              <a class="platform-button" href="https://www.deezer.com/pt/artist/198834237" target="_blank" rel="noopener noreferrer" aria-label="Ricco Leroy no Deezer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 3h6v3h-6zm0 5h6v3h-6zm0 5h6v3h-6zm0 5h6v3h-6zM9 13h6v3H9zm0 5h6v3H9zm-9-5h6v3H0zm0 5h6v3H0zm9-10h6v3H9zm-9 0h6v3H0z"/></svg>
+                Deezer
+              </a>
+
+              <!-- Apple Music -->
+              <a class="platform-button" href="https://music.apple.com/pt/artist/ricco-leroy/1752480563" target="_blank" rel="noopener noreferrer" aria-label="Ricco Leroy no Apple Music">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.4c.05 1.13-.4 2.24-1.09 3.08-.74.9-1.95 1.6-3.12 1.51-.15-1.1.43-2.28 1.12-3.07.76-.87 2.08-1.5 3.09-1.52zM20.9 17.1c-.5 1.12-.74 1.62-1.39 2.61-.9 1.38-2.17 3.1-3.74 3.12-1.4.02-1.76-.92-3.66-.91-1.9.01-2.3.94-3.7.92-1.57-.02-2.77-1.57-3.67-2.95-2.5-3.83-2.76-8.32-1.22-10.71 1.1-1.7 2.84-2.69 4.48-2.69 1.67 0 2.72.93 4.1.93 1.34 0 2.16-.93 4.09-.93 1.46 0 3.01.8 4.11 2.18-3.61 1.98-3.02 7.13.6 8.43z"/></svg>
+                Apple Music
+              </a>
+
+              <!-- Instagram -->
+              <a class="platform-button instagram" href="https://www.instagram.com/riccoleroy/" target="_blank" rel="noopener noreferrer" aria-label="Ricco Leroy no Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm5 2.5A5.5 5.5 0 1 0 12 17.5 5.5 5.5 0 0 0 12 6.5zm0 2A3.5 3.5 0 1 1 12 15.5 3.5 3.5 0 0 1 12 8.5zM17.75 5.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/></svg>
+                Instagram
+              </a>
+            </div>
+            <div class="album-note" data-pt="Disponível nas plataformas digitais" data-en="Available on digital platforms">Disponível nas plataformas digitais</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKINGS & MANAGEMENT: dados iguais aos do website ASSYAR -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-heading">
+          <div class="section-label" data-pt="Contactos oficiais" data-en="Official contacts">Contactos oficiais</div>
+          <h2 class="section-title">Bookings &<br><span>Management.</span></h2>
+          <p data-pt="Para concertos, eventos, atuações, parcerias e outras propostas profissionais relacionadas com Ricco Leroy, contacta diretamente a sua equipa de agenciamento." data-en="For concerts, events, performances, partnerships and other professional enquiries regarding Ricco Leroy, please contact his management team directly.">Para concertos, eventos, atuações, parcerias e outras propostas profissionais relacionadas com Ricco Leroy, contacta diretamente a sua equipa de agenciamento.</p>
+        </div>
+
+        <div class="management-card">
+          <div class="management-main">
+            <div class="management-label" data-pt="Agenciamento oficial" data-en="Official management">Agenciamento oficial</div>
+            <h3>RICCO LEROY<br>Management</h3>
+            <p data-pt="Para pedidos de marcação e oportunidades profissionais, entra em contacto com a equipa oficial." data-en="For booking requests and professional opportunities, contact the official management team.">Para pedidos de marcação e oportunidades profissionais, entra em contacto com a equipa oficial.</p>
+            <div class="contact-action">
+              <a class="primary-button" href="https://wa.me/351929347034?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20uma%20marca%C3%A7%C3%A3o%20para%20o%20artista%20Ricco%20Leroy." target="_blank" rel="noopener noreferrer">
+                <span data-pt="CONTACTAR PARA MARCAÇÕES" data-en="CONTACT FOR BOOKINGS">CONTACTAR PARA MARCAÇÕES</span><span aria-hidden="true">↗</span>
+              </a>
+              <span class="contact-note" data-pt="Contacto profissional via WhatsApp" data-en="Professional contact via WhatsApp">Contacto profissional via WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="management-details">
+            <div class="detail-item">
+              <small data-pt="Agência & Management" data-en="Agency & Management">Agência & Management</small>
+              <strong>PSP Entertainment</strong>
+            </div>
+            <div class="detail-item">
+              <small data-pt="Agente responsável" data-en="Agent in charge">Agente responsável</small>
+              <strong>Paulo Ricardo</strong>
+            </div>
+            <div class="detail-item">
+              <small data-pt="Contacto profissional" data-en="Professional contact">Contacto profissional</small>
+              <strong><a href="https://wa.me/351929347034" target="_blank" rel="noopener noreferrer">+351 929 347 034</a></strong>
+            </div>
+            <div class="detail-item">
+              <small>Website</small>
+              <strong><a href="https://pspentertainment.online" target="_blank" rel="noopener noreferrer">pspentertainment.online ↗</a></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-logo">RICCO LEROY.</div>
+      <div class="footer-text">
+        © <span id="currentYear">2026</span> RICCO LEROY / PSP ENTERTAINMENT. All rights reserved.<br>
+        Management by <a href="https://pspentertainment.online" target="_blank" rel="noopener noreferrer">PSP Entertainment</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Galeria horizontal
+    const gallery = document.getElementById('artistGallery');
+    const galleryCount = document.getElementById('galleryCount');
+    const galleryDots = [...document.querySelectorAll('.gallery-dot')];
+    const gallerySlides = [...gallery.querySelectorAll('.gallery-slide')];
+    let activeSlide = 0;
+    let galleryScrollTimer;
+
+    function updateGalleryControls() {
+      galleryCount.textContent = String(activeSlide + 1).padStart(2, '0') + ' / ' + String(gallerySlides.length).padStart(2, '0');
+      galleryDots.forEach((dot, index) => dot.classList.toggle('active', index === activeSlide));
+    }
+
+    function goToSlide(index) {
+      activeSlide = (index + gallerySlides.length) % gallerySlides.length;
+      gallery.scrollTo({ left: gallerySlides[activeSlide].offsetLeft, behavior: 'smooth' });
+      updateGalleryControls();
+    }
+
+    document.getElementById('galleryPrev').addEventListener('click', () => goToSlide(activeSlide - 1));
+    document.getElementById('galleryNext').addEventListener('click', () => goToSlide(activeSlide + 1));
+    galleryDots.forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide))));
+
+    gallery.addEventListener('scroll', () => {
+      window.clearTimeout(galleryScrollTimer);
+      galleryScrollTimer = window.setTimeout(() => {
+        const slideWidth = gallery.clientWidth || 1;
+        activeSlide = Math.max(0, Math.min(gallerySlides.length - 1, Math.round(gallery.scrollLeft / slideWidth)));
+        updateGalleryControls();
+      }, 70);
+    }, { passive: true });
+
+    // Animação suave ao entrar no ecrã
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-on-scroll').forEach(element => revealObserver.observe(element));
+    } else {
+      document.querySelectorAll('.reveal-on-scroll').forEach(element => element.classList.add('is-visible'));
+    }
+
+    // Seletor de idioma PT / EN
+    const languageButton = document.getElementById('languageButton');
+    let currentLanguage = 'pt';
+    languageButton.addEventListener('click', () => {
+      currentLanguage = currentLanguage === 'pt' ? 'en' : 'pt';
+      document.documentElement.lang = currentLanguage;
+      languageButton.textContent = currentLanguage === 'pt' ? 'EN' : 'PT';
+      document.querySelectorAll('[data-pt][data-en]').forEach(element => {
+        element.textContent = element.dataset[currentLanguage];
+      });
+      document.getElementById('bioPT').hidden = currentLanguage !== 'pt';
+      document.getElementById('bioEN').hidden = currentLanguage !== 'en';
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
